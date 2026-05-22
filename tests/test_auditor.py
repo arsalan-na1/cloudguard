@@ -36,6 +36,7 @@ REGION = "us-east-1"
 
 @pytest.fixture(autouse=True)
 def mock_get_remediation():
+    """Patch auditor.get_remediation to return 'mocked-remediation' for the duration of the yielded context."""
     with patch("auditor.get_remediation", return_value="mocked-remediation"):
         yield
 
