@@ -173,6 +173,7 @@ class TestCheckCloudTrailLogValidation:
         assert "trail-a" in findings[0]["finding_id"]
 
     def test_no_trails_returns_no_findings(self):
+        """Assert that no findings are returned when the CloudTrail input contains no trails."""
         ct = _mock_ct([])
         assert _check_cloudtrail_log_validation(ct, ACCOUNT_ID, TIMESTAMP) == []
 
