@@ -3,6 +3,8 @@ import os
 
 from google import genai
 
+__all__ = ["get_remediation", "logger"]
+
 logger = logging.getLogger(__name__)
 
 _MODEL = "gemini-2.5-flash"
